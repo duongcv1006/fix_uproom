@@ -3141,6 +3141,11 @@ LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, -2);
      */
     private void onOtaFailure(int epoch, String detail) {
         if (!claimOtaResult(epoch)) return;
+        android.util.Log.e("OCB_OTA_DIAG", "OTA failure: " + detail
+                + "; SDK=" + android.os.Build.VERSION.SDK_INT
+                + "; model=" + android.os.Build.MODEL
+                + "; build=" + android.os.Build.DISPLAY);
+        addLog("OTA diagnostic: " + detail + " | SDK=" + android.os.Build.VERSION.SDK_INT);
         tailRunning = false;
         otaEpoch++;
         ui.post(() -> getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON));
