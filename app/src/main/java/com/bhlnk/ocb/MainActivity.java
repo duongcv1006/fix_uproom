@@ -1105,7 +1105,7 @@ LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, -2);
                     }
                 }
             } catch (Throwable ignored2) {}
-            rows.add(new String[]{"Signed by", customSigned ? "Custom" : "Official"});
+            rows.add(new String[]{"Certificate", customSigned ? "Matches selected certificate (not verified)" : "Unverified"});
 
         } catch (Throwable ignored) {}
         ui.post(() -> renderRomRows(rows));
@@ -3290,6 +3290,7 @@ LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, -2);
             case 17: return "\ninvalid payload operation";
             case 20: return "\ncancelled by update_engine";
             case 48: return "\ncancelled by update_engine";
+            case 25: return "\nMetadata signature mismatch (AOSP error 25). Verify the original OEM package and device compatibility; vendor codes may differ.";
             case 26: return "\npayload does not match device";
             default: return "";
         }
