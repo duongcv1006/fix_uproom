@@ -391,6 +391,7 @@ public class MainActivity extends Activity {
         android.view.View div = new android.view.View(this);
         div.setBackgroundColor(LINE);
         card.addView(div, new LinearLayout.LayoutParams(-1, 1));
+
         // Scrollable content
         android.widget.ScrollView sv = new android.widget.ScrollView(this);
         sv.setPadding(0, dp(12), 0, dp(4));
@@ -770,11 +771,6 @@ public class MainActivity extends Activity {
         return val;
     }
 
-    // UI entry point: explain missing connection without executing OTA.
-    private void onInstallUiClick() {
-        bypassSelected();
-    }
-
     private LinearLayout buildUpdatePage() {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
@@ -869,7 +865,7 @@ LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, -2);
         installBtnFrame.addView(installBtnLabel, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
 
-        installBtnFrame.setOnClickListener(v -> onInstallUiClick());
+        installBtnFrame.setOnClickListener(v -> bypassSelected());
         // wire old ref so existing code that sets btnInstall.setText() still works
         btnInstall = installBtnLabel;
 
@@ -1736,7 +1732,7 @@ LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, -2);
         if (installBtnFrame != null && installBg != null && !tailRunning) {
             boolean connected = ready;
             installBg.setColor(connected ? PRIMARY : LINE);
-            installBtnFrame.setClickable(true);
+            installBtnFrame.setClickable(connected);
             if (installBtnLabel != null)
                 installBtnLabel.setTextColor(connected ? BG : MUTED);
         }
@@ -2760,6 +2756,16 @@ LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, -2);
             + "cat payload_properties.txt\n";
 
     private void bypassSelected() {
+        if (forceDowngradeMode) {
+            showThemedDialog("Downgrade OTA",
+                    "This will permanently wipe all user data after reboot. Continue?",
+                    "Wipe & Install", () -> {
+                        if (!checkSelection()) return;
+                        startSelectedInstall();
+                    }, "Cancel", null);
+            return;
+        }
+        if (!checkSelection()) return;
         startSelectedInstall();
     }
 
@@ -3185,13 +3191,13 @@ LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, -2);
                 installBtnFrame.setBackground(installBg);
             }
             installBtnFrame.setClipToOutline(true);
-            installBtnFrame.setClickable(true);
+            installBtnFrame.setClickable(connected);
         }
         if (btnInstall != null) {
             boolean connected = transportReady();
             btnInstall.setText("Install");
             btnInstall.setTextColor(connected ? BG : MUTED);
-            btnInstall.setOnClickListener(v -> onInstallUiClick());
+            btnInstall.setOnClickListener(connected ? v -> bypassSelected() : null);
         }
         // Drop the stable binder callback so a late completion cannot resurrect
         // the failed run.
