@@ -3275,28 +3275,45 @@ LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, -2);
         }
     }
 
-    /** Friendly hint for the numeric update_engine ErrorCode. */
+    /** AOSP update_engine ErrorCode hints; OEM-specific codes may differ. */
     private static String otaErrorHint(int code) {
         switch (code) {
-            case 1:  return "\ngeneral update_engine error";
-            case 2:  return "\nfilesystem check failed";
-            case 3:  return "\npayload download error";
-            case 4:  return "\npayload timestamp older than current build";
-            case 5:  return "\nupdated but new slot not active";
-            case 8:  return "\npayload verification failed";
-            case 9:  return "\ninvalid payload public key";
-            case 10: return "\npayload signature mismatch";
-            case 11: return "\npayload hash mismatch";
-            case 12: return "\nmetadata hash mismatch";
-            case 13: return "\ninvalid metadata signature (wrong cert?)";
-            case 14: return "\npayload size mismatch";
-            case 15: return "\npayload download failed";
-            case 16: return "\npartition write error";
-            case 17: return "\ninvalid payload operation";
-            case 20: return "\ncancelled by update_engine";
-            case 48: return "\ncancelled by update_engine";
-            case 25: return "\nMetadata signature mismatch (AOSP error 25). Verify the original OEM package and device compatibility; vendor codes may differ.";
-            case 26: return "\npayload does not match device";
+            case 1: return "\nGeneral update_engine error (AOSP error 1; vendor codes may differ).";
+            case 2: return "\nOmaha request error (AOSP error 2; vendor codes may differ).";
+            case 3: return "\nOmaha response handler error (AOSP error 3; vendor codes may differ).";
+            case 4: return "\nFilesystem copier error (AOSP error 4; vendor codes may differ).";
+            case 5: return "\nPostinstall runner error (AOSP error 5; vendor codes may differ).";
+            case 8: return "\nKernel device open error (AOSP error 8; vendor codes may differ).";
+            case 9: return "\nDownload transfer error (AOSP error 9; vendor codes may differ).";
+            case 10: return "\nPayload hash mismatch (AOSP error 10; vendor codes may differ).";
+            case 11: return "\nPayload size mismatch (AOSP error 11; vendor codes may differ).";
+            case 12: return "\nPayload signature verification failed (AOSP error 12; vendor codes may differ).";
+            case 13: return "\nNew partition information error (AOSP error 13; vendor codes may differ).";
+            case 14: return "\nDownload write error (AOSP error 14; vendor codes may differ).";
+            case 15: return "\nNew root filesystem verification error (AOSP error 15; vendor codes may differ).";
+            case 16: return "\nNew kernel verification error (AOSP error 16; vendor codes may differ).";
+            case 17: return "\nSigned delta payload expected (AOSP error 17; vendor codes may differ).";
+            case 18: return "\nPayload public key verification error (AOSP error 18; vendor codes may differ).";
+            case 20: return "\nDownload state initialization error (AOSP error 20; vendor codes may differ).";
+            case 21: return "\nInvalid metadata magic string (AOSP error 21; vendor codes may differ).";
+            case 22: return "\nSignature missing in manifest (AOSP error 22; vendor codes may differ).";
+            case 23: return "\nManifest parse error (AOSP error 23; vendor codes may differ).";
+            case 24: return "\nMetadata signature error (AOSP error 24; vendor codes may differ).";
+            case 25: return "\nMetadata signature verification failed. Check the original OEM package and device compatibility (AOSP error 25; vendor codes may differ).";
+            case 26: return "\nMetadata signature mismatch. Check the original OEM package and device compatibility (AOSP error 26; vendor codes may differ).";
+            case 27: return "\nOperation hash verification error (AOSP error 27; vendor codes may differ).";
+            case 28: return "\nOperation execution error (AOSP error 28; vendor codes may differ).";
+            case 29: return "\nOperation hash mismatch (AOSP error 29; vendor codes may differ).";
+            case 32: return "\nInvalid metadata size (AOSP error 32; vendor codes may differ).";
+            case 33: return "\nInvalid metadata signature (AOSP error 33; vendor codes may differ).";
+            case 38: return "\nOperation hash missing (AOSP error 38; vendor codes may differ).";
+            case 39: return "\nMetadata signature missing (AOSP error 39; vendor codes may differ).";
+            case 44: return "\nUnsupported major payload version (AOSP error 44; vendor codes may differ).";
+            case 45: return "\nUnsupported minor payload version (AOSP error 45; vendor codes may differ).";
+            case 47: return "\nFilesystem verification error (AOSP error 47; vendor codes may differ).";
+            case 48: return "\nCancelled by user (AOSP error 48; vendor codes may differ).";
+            case 51: return "\nPayload timestamp older than current build (AOSP error 51; vendor codes may differ).";
+            case 52: return "\nUpdated but new slot not active (AOSP error 52; vendor codes may differ).";
             default: return "";
         }
     }
