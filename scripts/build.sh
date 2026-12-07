@@ -55,9 +55,9 @@ EOF
 
 # The API uses android.util.ArraySet (hidden); swap it for a HashSet.
 if [ -f "$WORK/src/rikka/shizuku/ShizukuRemoteProcess.java" ]; then
-  sed -i '/import android\.util\.ArraySet;/d' \
+  sed -i '' '/import android\.util\.ArraySet;/d' \
          "$WORK/src/rikka/shizuku/ShizukuRemoteProcess.java"
-  sed -i 's/new ArraySet<>()/new java.util.HashSet<>()/g' \
+  sed -i '' 's/new ArraySet<>()/new java.util.HashSet<>()/g' \
          "$WORK/src/rikka/shizuku/ShizukuRemoteProcess.java"
 fi
 
