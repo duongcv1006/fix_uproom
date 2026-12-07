@@ -2765,9 +2765,18 @@ LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, -2);
 
     /** Common tail of both install paths. */
     private void startSelectedInstall() {
-        if (!transportReady()) { promptConnect(); return; }
-        if (tailRunning) { offerResetAndInstall(); return; }
-        new Thread(this::runBypass).start();
+        if (selectedOtaUri == null) {
+            toast("Select an OTA ZIP first");
+            return;
+        }
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Official system update")
+                .setMessage("Open the device updater and select the original ROM ZIP there. The system verifies compatibility and signatures. OCB cannot track installation progress.")
+                .setPositiveButton("Open updater", (dialog, which) -> {
+                    if (OfficialUpdateLauncher.open(this)) addLog("Opened system update settings");
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     /** Called when INSTALL is pressed but tailRunning=true — offer cancel-and-retry. */
