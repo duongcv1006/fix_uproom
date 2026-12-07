@@ -3,7 +3,6 @@ package com.bhlnk.ocb;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.provider.Settings;
 import android.widget.Toast;
 
 /** Opens the system-owned update UI without requesting elevated privileges. */
@@ -12,7 +11,7 @@ final class OfficialUpdateLauncher {
 
     static boolean open(Activity activity) {
         try {
-            activity.startActivity(new Intent(Settings.ACTION_SYSTEM_UPDATE_SETTINGS));
+            activity.startActivity(new Intent("android.settings.SYSTEM_UPDATE_SETTINGS"));
             return true;
         } catch (ActivityNotFoundException | SecurityException unavailable) {
             Toast.makeText(activity,
